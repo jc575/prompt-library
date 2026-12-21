@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const kit = await getKit();
   const s = kit && findStep(kit, id);
-  return { title: `${s ? s.title : 'Step'} | Second Brain | JJ / Prompts` };
+  return { title: `${s ? s.title : 'Step'} · Second Brain` };
 }
 
 const H2 = ({ children }: { children: React.ReactNode }) => (

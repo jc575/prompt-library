@@ -4,7 +4,7 @@ import { getKit, step as findStep } from '@/lib/kit';
 import KitShell, { KitUnavailable, STAGE_STYLES } from '@/components/kit/KitShell';
 import { DoneDot } from '@/components/kit/Actions';
 
-export const metadata: Metadata = { title: 'Journey | Second Brain | JJ / Prompts' };
+export const metadata: Metadata = { title: 'Journey · Second Brain' };
 
 /** The whole journey as a list of stages and steps. It is the same data as the diagram, readable by everyone. */
 export default async function Journey() {
