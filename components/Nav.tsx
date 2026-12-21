@@ -1,44 +1,46 @@
-'use client';
+import Link from 'next/link';
 
-import type { Tab } from '@/lib/types';
+export type NavItem = 'library' | 'generator' | 'saved' | 'kit';
 
 interface NavProps {
-  activeTab: Tab;
-  onTabChange: (tab: Tab) => void;
-  savedCount: number;
+  active: NavItem;
+  savedCount?: number;
 }
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'library', label: 'Library' },
-  { id: 'generator', label: 'Generator' },
-  { id: 'saved', label: 'Saved' },
+const ITEMS: { id: NavItem; label: string; href: string }[] = [
+  { id: 'library', label: 'Library', href: '/' },
+  { id: 'generator', label: 'Generator', href: '/?tab=generator' },
+  { id: 'saved', label: 'Saved', href: '/?tab=saved' },
+  { id: 'kit', label: 'Second Brain', href: '/kit' },
 ];
 
-export default function Nav({ activeTab, onTabChange, savedCount }: NavProps) {
+/** One header for the whole site. Every item is a link, so tabs and kit pages can be bookmarked and shared. */
+export default function Nav({ active, savedCount = 0 }: NavProps) {
   return (
-    <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 sticky top-0 z-10">
-      <div className="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
-        <span className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
+    <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur sticky top-0 z-10">
+      <div className="max-w-5xl mx-auto px-4 flex items-center justify-between h-14 gap-3">
+        <Link href="/" className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
           JJ / Prompts
-        </span>
-        <nav className="flex gap-1">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => onTabChange(tab.id)}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors relative ${
-                activeTab === tab.id
+        </Link>
+        <nav aria-label="Main" className="flex gap-1 overflow-x-auto">
+          {ITEMS.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              aria-current={active === item.id ? 'page' : undefined}
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+                active === item.id
                   ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900'
               }`}
             >
-              {tab.label}
-              {tab.id === 'saved' && savedCount > 0 && (
+              {item.label}
+              {item.id === 'saved' && savedCount > 0 && (
                 <span className="ml-1.5 text-xs bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full px-1.5 py-0.5">
                   {savedCount}
                 </span>
               )}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>

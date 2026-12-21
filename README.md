@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JJ / Prompts
 
-## Getting Started
+A personal prompt library with a Second Brain section for design work. Live at https://prompt-library-amber.vercel.app/.
 
-First, run the development server:
+| Section | Address | What it is |
+| --- | --- | --- |
+| Library | [`/`](https://prompt-library-amber.vercel.app/) | Prompts by category, with search, copy and save. Includes the Second Brain prompts |
+| Generator | [`/?tab=generator`](https://prompt-library-amber.vercel.app/?tab=generator) | Builds a prompt from a few answers |
+| Saved | [`/?tab=saved`](https://prompt-library-amber.vercel.app/?tab=saved) | Everything you saved, in this browser only |
+| Second Brain | [`/kit`](https://prompt-library-amber.vercel.app/kit) | The Second Brain Kit: onboarding, a 12 step project journey, templates, skills, prompts and a worked example |
+
+## Where the Second Brain content comes from
+
+This site does not hold the kit. The kit is written once, in [design-system-ai-demo/kit](https://github.com/jc575/design-system-ai-demo/tree/main/kit), and its build publishes [`kit-data.json`](https://design-system-ai-demo.vercel.app/kit/kit-data.json). [`lib/kit.ts`](lib/kit.ts) reads that file, cached for an hour, and the pages in [`app/kit/`](app/kit/) render it in this site's design. A template fixed in the kit shows up here, in the [offline hub](https://design-system-ai-demo.vercel.app/kit/) and in the ZIP, with nothing copied.
+
+If the demo site cannot be reached, the Second Brain pages say so, and the rest of the site keeps working.
+
+To build against a local copy of the kit: `KIT_DATA_URL=http://127.0.0.1:8767/kit-data.json npm run build`.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
