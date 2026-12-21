@@ -238,8 +238,10 @@ export default async function Story() {
               links between the parts, and nothing hidden in a note only I can find.
             </p>
             <p>
-              What&apos;s next is a link from my portfolio, so people can find it, and a way for the Second Brain prompts and mine to share
-              one review rule. The test for all of it stays the same: if I wouldn&apos;t reach for it next week, it doesn&apos;t ship.
+              It now sits on a <a href="https://design-system-ai-demo.vercel.app/map/" className="underline underline-offset-2">map</a> with
+              everything around it, so you can get here from{' '}
+              <a href="https://www.jeremy-candelario.com/sandbox" className="underline underline-offset-2">my portfolio</a> or the design
+              system, and get back. What&apos;s next is one review rule for the Second Brain prompts and mine. The test for all of it stays the same: if I wouldn&apos;t reach for it next week, it doesn&apos;t ship.
             </p>
             <p>And honestly? I just wanted to stop typing &ldquo;here&apos;s who I am&rdquo; every morning.</p>
           </Section>

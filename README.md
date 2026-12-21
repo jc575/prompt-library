@@ -18,6 +18,10 @@ If the demo site cannot be reached, the Second Brain pages say so, and the rest 
 
 To build against a local copy of the kit: `KIT_DATA_URL=http://127.0.0.1:8767/kit-data.json npm run build`.
 
+## How it connects
+
+Every page ends with the same strip of links as the rest of the ecosystem: the [map](https://design-system-ai-demo.vercel.app/map/), the portfolio, Storybook, Figma, GitHub and the private Notion. [`lib/ecosystem.ts`](lib/ecosystem.ts) reads them from [`ecosystem.json`](https://github.com/jc575/design-system-ai-demo/blob/main/ecosystem/ecosystem.json), so an address is changed once.
+
 ## Run it
 
 ```bash

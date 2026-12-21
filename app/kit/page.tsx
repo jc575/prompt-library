@@ -35,6 +35,13 @@ export default async function KitHome() {
             <strong className="text-zinc-900 dark:text-zinc-100">You are done</strong> when someone else can find one real project record and
             explain it, and a weekly habit keeps it current.
           </p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Came here from onboarding?{' '}
+            <a href="https://design-system-ai-demo.vercel.app/?path=/docs/method-onboarding-by-role--docs" className="underline underline-offset-2">
+              Back to onboarding in Storybook
+            </a>
+            .
+          </p>
         </section>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
