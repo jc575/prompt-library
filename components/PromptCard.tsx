@@ -1,15 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import type { Prompt } from '@/lib/types';
-import type { Category } from '@/lib/types';
+import Link from 'next/link';
+import type { Prompt, PromptCategory } from '@/lib/types';
 
-const CATEGORY_STYLES: Record<Category, string> = {
+const CATEGORY_STYLES: Record<PromptCategory, string> = {
   Career: 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
   Design: 'bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800',
   Finance: 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
   Lifestyle: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
   Planning: 'bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+  'Second Brain': 'bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800',
 };
 
 interface PromptCardProps {
@@ -47,7 +48,11 @@ export default function PromptCard({
             {prompt.category}
           </span>
           <h3 className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 leading-snug">
-            {prompt.title}
+            {prompt.href ? (
+              <Link href={prompt.href} className="hover:underline underline-offset-2">{prompt.title}</Link>
+            ) : (
+              prompt.title
+            )}
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 leading-relaxed">
             {prompt.description}
