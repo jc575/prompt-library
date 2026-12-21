@@ -1,4 +1,4 @@
-# JJ / Prompts
+# JC | Prompts
 
 A personal prompt library with a Second Brain section for design work. Live at https://prompt-library-amber.vercel.app/.
 
@@ -7,6 +7,7 @@ A personal prompt library with a Second Brain section for design work. Live at h
 | Library | [`/`](https://prompt-library-amber.vercel.app/) | Prompts by category, with search, copy and save. Includes the Second Brain prompts |
 | Generator | [`/?tab=generator`](https://prompt-library-amber.vercel.app/?tab=generator) | Builds a prompt from a few answers |
 | Saved | [`/?tab=saved`](https://prompt-library-amber.vercel.app/?tab=saved) | Everything you saved, in this browser only |
+| Story | [`/story`](https://prompt-library-amber.vercel.app/story) | Where the library came from and the decisions behind it |
 | Second Brain | [`/kit`](https://prompt-library-amber.vercel.app/kit) | The Second Brain Kit: onboarding, a 12 step project journey, templates, skills, prompts and a worked example |
 
 ## Where the Second Brain content comes from

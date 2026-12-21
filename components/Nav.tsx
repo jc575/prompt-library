@@ -3,7 +3,8 @@ import Link from 'next/link';
 export type NavItem = 'library' | 'generator' | 'saved' | 'kit';
 
 interface NavProps {
-  active: NavItem;
+  /** The current section. Leave it out on pages outside the tabs, like the story. */
+  active?: NavItem;
   savedCount?: number;
 }
 
@@ -20,7 +21,7 @@ export default function Nav({ active, savedCount = 0 }: NavProps) {
     <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur sticky top-0 z-10">
       <div className="max-w-5xl mx-auto px-4 flex items-center justify-between h-14 gap-3">
         <Link href="/" className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
-          JJ / Prompts
+          JC | Prompts
         </Link>
         <nav aria-label="Main" className="flex gap-1 overflow-x-auto">
           {ITEMS.map((item) => (

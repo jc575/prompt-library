@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const kit = await getKit();
   const r = kit && resource(kit, id);
-  return { title: `${r ? r.title : 'Kit file'} | Second Brain | JJ / Prompts` };
+  return { title: `${r ? r.title : 'Kit file'} · Second Brain` };
 }
 
 export default async function ResourcePage({ params }: Props) {

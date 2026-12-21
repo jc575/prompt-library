@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JJ / Prompt Library",
-  description: "Personal prompt library for JJ — Senior UX Designer",
+  title: { default: "JC | Prompts", template: "%s · JC | Prompts" },
+  description: "A personal prompt library and a Second Brain Kit for design work.",
 };
 
 export default function RootLayout({

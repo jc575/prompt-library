@@ -8,6 +8,7 @@ import Nav from '@/components/Nav';
 import PromptLibrary from '@/components/PromptLibrary';
 import PromptGenerator from '@/components/PromptGenerator';
 import SavedPrompts from '@/components/SavedPrompts';
+import StoryCard from '@/components/StoryCard';
 
 interface HomeProps {
   tab: Tab;
@@ -34,7 +35,10 @@ export default function Home({ tab, kitPrompts }: HomeProps) {
       <Nav active={tab} savedCount={saved.length} />
       <main className="max-w-5xl mx-auto px-4 py-8">
         {tab === 'library' && (
-          <PromptLibrary extraPrompts={kitPrompts} savedIds={savedIds} onSave={handleSave} onUnsave={handleUnsave} />
+          <>
+            <PromptLibrary extraPrompts={kitPrompts} savedIds={savedIds} onSave={handleSave} onUnsave={handleUnsave} />
+            <StoryCard />
+          </>
         )}
         {tab === 'generator' && <PromptGenerator onSave={handleSave} />}
         {tab === 'saved' && (

@@ -3,7 +3,7 @@ import { getKit, type KitResourceType } from '@/lib/kit';
 import KitShell, { KitUnavailable } from '@/components/kit/KitShell';
 import KitLibrary from '@/components/kit/KitLibrary';
 
-export const metadata: Metadata = { title: 'Kit library | Second Brain | JJ / Prompts' };
+export const metadata: Metadata = { title: 'Kit library · Second Brain' };
 
 const TYPES = ['template', 'skill', 'prompt', 'example', 'reference'];
 

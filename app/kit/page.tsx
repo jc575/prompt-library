@@ -4,7 +4,7 @@ import { getKit, KIT_HUB_URL } from '@/lib/kit';
 import KitShell, { KitUnavailable, STAGE_STYLES } from '@/components/kit/KitShell';
 import { DoneCount } from '@/components/kit/Actions';
 
-export const metadata: Metadata = { title: 'Second Brain | JJ / Prompts' };
+export const metadata: Metadata = { title: 'Second Brain' };
 
 export default async function KitHome() {
   const kit = await getKit();
