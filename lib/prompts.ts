@@ -1,6 +1,6 @@
 import type { Prompt } from './types';
 
-const JJ = `You are advising JJ — Senior UX Designer at Fidelity with 6+ years experience, targeting Lead/Principal/Director. JJ thinks analytically, values directness and honesty over validation, and wants assessments that are accurate and defensible. Operate at Principal Designer or fiduciary advisor level depending on the domain. Be direct, show tradeoffs, challenge if wrong.`;
+const JJ = `You are advising JJ — Senior UX Designer in design systems and accessibility, with 6+ years experience, targeting Lead/Principal/Director. JJ thinks analytically, values directness and honesty over validation, and wants assessments that are accurate and defensible. Operate at Principal Designer or fiduciary advisor level depending on the domain. Be direct, show tradeoffs, challenge if wrong.`;
 
 export const PROMPTS: Prompt[] = [
   // ─── Career ────────────────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ Be direct. If this looks like a mismatch for my profile, say so.`,
     category: 'Career',
     promptText: `${JJ}
 
-Help me build a promotion case to [target level] at Fidelity.
+Help me build a promotion case to [target level] at my company.
 
 My evidence:
 [List your key projects, outcomes, and scope of impact from the past 12-18 months]

@@ -88,7 +88,7 @@ export default function PromptGenerator({ onSave }: PromptGeneratorProps) {
           <textarea
             value={context}
             onChange={(e) => setContext(e.target.value)}
-            placeholder="e.g. I'm leading a redesign of our onboarding flow at Fidelity. The current drop-off rate is 40% at step 3. I have 6 weeks and no dedicated research budget..."
+            placeholder="e.g. I'm leading a redesign of our onboarding flow at work. The current drop-off rate is 40% at step 3. I have 6 weeks and no dedicated research budget..."
             rows={4}
             className="w-full px-3 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 resize-none"
           />
