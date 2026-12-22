@@ -14,9 +14,11 @@ interface HomeProps {
   tab: Tab;
   /** Prompts from the Second Brain Kit, shown in the Library under their own category. */
   kitPrompts: Prompt[];
+  /** From ?q=, so a search result elsewhere can open the library on one prompt. */
+  initialSearch?: string;
 }
 
-export default function Home({ tab, kitPrompts }: HomeProps) {
+export default function Home({ tab, kitPrompts, initialSearch = '' }: HomeProps) {
   const saved = parseList<SavedPrompt>(useStoredRaw(SAVED_KEY));
 
   const savedIds = new Set(saved.map((p) => p.id));
@@ -36,7 +38,7 @@ export default function Home({ tab, kitPrompts }: HomeProps) {
       <main className="max-w-5xl mx-auto px-4 py-8">
         {tab === 'library' && (
           <>
-            <PromptLibrary extraPrompts={kitPrompts} savedIds={savedIds} onSave={handleSave} onUnsave={handleUnsave} />
+            <PromptLibrary key={initialSearch} initialSearch={initialSearch} extraPrompts={kitPrompts} savedIds={savedIds} onSave={handleSave} onUnsave={handleUnsave} />
             <StoryCard />
           </>
         )}

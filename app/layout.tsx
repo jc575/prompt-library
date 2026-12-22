@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import EcosystemFooter from "@/components/EcosystemFooter";
+import { getEcosystem } from "@/lib/ecosystem";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,17 +19,21 @@ export const metadata: Metadata = {
   description: "A personal prompt library and a Second Brain Kit for design work.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { mapUrl, surfaces } = await getEcosystem();
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <EcosystemFooter mapUrl={mapUrl} surfaces={surfaces} />
+      </body>
     </html>
   );
 }
