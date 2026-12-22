@@ -19,17 +19,17 @@ const ITEMS: { id: NavItem; label: string; href: string }[] = [
 export default function Nav({ active, savedCount = 0 }: NavProps) {
   return (
     <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur sticky top-0 z-10">
-      <div className="max-w-5xl mx-auto px-4 flex items-center justify-between h-14 gap-3">
+      <div className="max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:py-0 sm:h-14 sm:flex-nowrap">
         <Link href="/" className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
           JC | Prompts
         </Link>
-        <nav aria-label="Main" className="flex gap-1 overflow-x-auto">
+        <nav aria-label="Main" className="flex gap-1 overflow-x-auto max-sm:w-full max-sm:-mx-2">
           {ITEMS.map((item) => (
             <Link
               key={item.id}
               href={item.href}
               aria-current={active === item.id ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`px-2 sm:px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
                 active === item.id
                   ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100'
                   : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900'

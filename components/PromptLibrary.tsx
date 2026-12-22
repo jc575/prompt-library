@@ -8,16 +8,17 @@ import PromptCard from './PromptCard';
 interface PromptLibraryProps {
   /** Prompts from elsewhere, such as the Second Brain Kit. They join the grid and get their own filter. */
   extraPrompts?: Prompt[];
+  initialSearch?: string;
   savedIds: Set<string>;
   onSave: (prompt: Prompt) => void;
   onUnsave: (id: string) => void;
 }
 
-export default function PromptLibrary({ extraPrompts = [], savedIds, onSave, onUnsave }: PromptLibraryProps) {
+export default function PromptLibrary({ extraPrompts = [], initialSearch = '', savedIds, onSave, onUnsave }: PromptLibraryProps) {
   const [activeCategory, setActiveCategory] = useState<PromptCategory | 'All'>('All');
   const all = [...PROMPTS, ...extraPrompts];
   const categories: (PromptCategory | 'All')[] = ['All', ...CATEGORIES, ...(extraPrompts.length ? (['Second Brain'] as const) : [])];
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
 
   const filtered = all.filter((p) => {
     const matchesCategory = activeCategory === 'All' || p.category === activeCategory;

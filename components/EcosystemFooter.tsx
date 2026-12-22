@@ -18,7 +18,7 @@ export default function EcosystemFooter({ mapUrl, surfaces }: Pick<Ecosystem, 'm
           </p>
         )}
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          <li><a href={mapUrl} className={linkClass}>Map of everything</a></li>
+          <li><a href={mapUrl} className={linkClass}>Map and search</a></li>
           {surfaces.filter((s) => s.strip).map((s) => (
             <li key={s.id}>
               {s.id === current
